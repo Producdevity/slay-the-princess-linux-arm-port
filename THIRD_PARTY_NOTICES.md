@@ -1,0 +1,29 @@
+# Third-party notices
+
+## Ren'Py
+
+The port runs the game on the Ren'Py 8.1.3 runtime that PortMaster provides
+(`renpy_8.1.3.squashfs`). Ren'Py is licensed under the MIT License, with some
+components under other free licenses; see <https://www.renpy.org/doc/html/license.html>.
+This repository does not contain Ren'Py.
+
+## renpy-astc
+
+The package contains [renpy-astc](https://github.com/Producdevity/renpy-astc) (MIT) with its
+converter, which includes astc-encoder (Apache 2.0), stb_image (MIT), libwebp (BSD), and FFmpeg
+(LGPL 2.1 or later) with libvpx (BSD). The licences are in `licenses/`. FFmpeg is a separate
+program, `converter/ffmpeg`, and can be replaced. renpy-astc's `tools/build-ffmpeg.sh` builds it
+from the source versions in `versions/ffmpeg.env`.
+
+## PortMaster
+
+The launcher uses PortMaster's `control.txt`, `harbourmaster`, `utils/patcher.txt`
+and GPTK helpers at run time. PortMaster is not included; see
+<https://portmaster.games>.
+
+## Game data
+
+Slay the Princess - The Pristine Cut is the work of Black Tabby Games. No game
+data, scripts, art, audio or archives are distributed by this project. Players
+supply the files from their own copy of the game. This project is not affiliated
+with Black Tabby Games or Valve.

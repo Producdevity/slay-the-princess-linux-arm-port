@@ -1,0 +1,9 @@
+/build*/
+/out/
+/work/
+.cache/
+__pycache__/
+*.pyc
+*.rpa
+*.squashfs
+.DS_Store
