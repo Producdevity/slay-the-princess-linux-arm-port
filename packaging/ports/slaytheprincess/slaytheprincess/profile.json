@@ -1,0 +1,7 @@
+{
+  "defaults": { "block": "6x6", "quality": "fastest", "scale": 0.5 },
+  "rules": [
+    { "match": ["*.rpy", "*.rpa", "cache/*", "saves/*"], "action": "drop" },
+    { "match": ["images/*.webm", "images/_animations/*.ogg"], "action": "movie" }
+  ]
+}

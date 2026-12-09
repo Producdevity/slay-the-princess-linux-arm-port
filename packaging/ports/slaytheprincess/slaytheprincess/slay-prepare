@@ -1,0 +1,52 @@
+#!/bin/bash
+# Converts gamefiles/ into game/. PortMaster's patcher runs this and shows its output.
+set -eu
+
+cd "$(dirname "$0")"
+exec > >(tee setup.log) 2>&1
+
+fail() {
+  echo "PATCH_FAIL_MSG:$1"
+  echo "Patching process failed!"
+  exit 1
+}
+trap 'fail "Setup failed. See slaytheprincess/setup.log."' ERR
+
+source=gamefiles/game
+[ -d "$source" ] || source=gamefiles
+archives=("$source"/*.rpa)
+[ -f "${archives[0]}" ] || fail "No game files found. Copy the game folder of your Steam install to slaytheprincess/gamefiles."
+
+# The voices and music play as they are.
+if [ ! -d game/audio ]; then
+  [ -d "$source/audio" ] || fail "No audio folder found in slaytheprincess/$source. Copy the whole game folder."
+  mv "$source/audio" game/audio
+fi
+
+if [ ! -f game/data.journal ]; then
+  [ "$(df -Pk game | awk 'END {print $4}')" -ge 1800000 ] || fail "The setup needs 1.8 GB of free space."
+fi
+
+echo "Converting images and videos for this device."
+echo "Keep it charged. If you stop, the next launch continues."
+
+last=
+python3 converter/rastc-convert.py --profile profile.json --output game --name data \
+  --progress lines "${archives[@]}" "$source" |
+  while read -r part total rest; do
+    if [[ "$part$total$rest" == *[!0-9]* ]]; then
+      echo "$part $total $rest"
+      continue
+    fi
+    percent=$((part * 100 / total))
+    [ "$percent" = "$last" ] || echo "Converting $percent%"
+    last=$percent
+  done || true
+
+# The journal is removed when every archive is complete.
+if [ ! -f game/data-00.rpa ] || [ -f game/data.journal ]; then
+  fail "The conversion stopped. Launch the game again to continue."
+fi
+
+touch game/.converted
+echo "Done. You can delete the files in slaytheprincess/gamefiles."
