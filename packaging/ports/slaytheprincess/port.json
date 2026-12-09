@@ -1,0 +1,37 @@
+{
+  "version": 4,
+  "name": "slaytheprincess.zip",
+  "items": [
+    "Slay the Princess.sh",
+    "slaytheprincess"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Slay the Princess - The Pristine Cut",
+    "porter": [
+      "Producdevity"
+    ],
+    "desc": "A Ren'Py visual novel about a path in the woods, a cabin and the princess in its basement.",
+    "desc_md": null,
+    "inst": "Copy the contents of the game folder from your own Steam install (Windows or Linux) into slaytheprincess/gamefiles/, next to the launcher's port folder, so that slaytheprincess/gamefiles/game/archive.rpa exists. The first launch converts the files for the device, which takes 20 to 40 minutes.",
+    "inst_md": null,
+    "genres": [
+      "adventure",
+      "visual novel"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [
+      "renpy_8.1.3.squashfs"
+    ],
+    "store": [
+      "https://store.steampowered.com/app/1989270/Slay_the_Princess__The_Pristine_Cut/"
+    ],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ]
+  }
+}

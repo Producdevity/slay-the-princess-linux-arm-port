@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Slay the Princess.sh</path>
+    <name>Slay the Princess - The Pristine Cut</name>
+    <desc>A horror visual novel: you are told to slay the princess in the cabin's basement, or the world ends. It needs your own copy of the game.</desc>
+    <releasedate>20230523T000000</releasedate>
+    <developer>Black Tabby Games</developer>
+    <publisher>Black Tabby Games</publisher>
+    <genre>Adventure</genre>
+    <image>./slaytheprincess/cover.jpg</image>
+  </game>
+</gameList>
