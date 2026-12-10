@@ -26,7 +26,8 @@ One change is for this game only: `slaytheprincess/game/00port_shader.rpy` repla
 behind the hand-drawn wobble with a cheaper one.
 
 [sbc-port-overlay](https://github.com/Producdevity/sbc-port-overlay) adds the settings menu and
-performance overlay. The launcher preloads it, because the port does not build the engine.
+performance overlay. The launcher loads it with `LD_PRELOAD`, so PortMaster's Ren'Py runtime stays
+unmodified.
 
 ## Layout
 
