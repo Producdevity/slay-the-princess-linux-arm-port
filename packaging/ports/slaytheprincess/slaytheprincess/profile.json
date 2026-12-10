@@ -1,5 +1,5 @@
 {
-  "defaults": { "block": "6x6", "quality": "fastest", "scale": 0.5 },
+  "defaults": { "block": "5x5", "quality": "draft", "scale": 0.5, "mipmaps": false },
   "rules": [
     { "match": ["*.rpy", "*.rpa", "cache/*", "saves/*"], "action": "drop" },
     { "match": ["images/*.webm", "images/_animations/*.ogg"], "action": "movie", "scale": 0.3333 }
