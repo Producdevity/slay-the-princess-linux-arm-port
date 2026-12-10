@@ -11,9 +11,9 @@
     "porter": [
       "Producdevity"
     ],
-    "desc": "A Ren'Py visual novel about a path in the woods, a cabin and the princess in its basement.",
+    "desc": "A horror visual novel about a hero sent to slay a princess, and everything that can go wrong.",
     "desc_md": null,
-    "inst": "Copy the contents of the game folder from your own Steam install (Windows or Linux) into slaytheprincess/gamefiles/, next to the launcher's port folder, so that slaytheprincess/gamefiles/game/archive.rpa exists. The first launch converts the files for the device, which takes 20 to 40 minutes.",
+    "inst": "Copy the game folder of your own Steam install into slaytheprincess/gamefiles, so that slaytheprincess/gamefiles/game/archive.rpa exists. The first launch converts the images and videos on the device, which takes about an hour. Keep 1.8 GB free. For FAT32 cards see the README.",
     "inst_md": null,
     "genres": [
       "adventure",

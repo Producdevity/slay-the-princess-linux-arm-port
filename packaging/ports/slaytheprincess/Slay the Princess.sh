@@ -61,6 +61,8 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export PYTHONHOME="$renpydir/"
 export PYTHONPATH="$renpydir/lib/python3.9"
 export RENPY_RENDERER=gles2
+# The game's own controller layout and menus.
+export RENPY_VARIANT=console
 export RENPY_LOG_TO_STDOUT=1
 export STP_LANGUAGE_FILE="$GAMEDIR/conf/language"
 
