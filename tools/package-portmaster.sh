@@ -27,7 +27,7 @@ cp -R "$root/packaging/ports/slaytheprincess" "$work/ports/"
 
 data="$work/ports/slaytheprincess/slaytheprincess"
 "$toolkit/tools/assemble.sh" "$work/toolkit" 8.1.3
-cp -R "$work/toolkit/licenses" "$work/toolkit/game" "$work/toolkit/converter" "$data/"
+cp -R "$work/toolkit/licenses" "$work/toolkit/game" "$work/toolkit/converter" "$work/toolkit/portmaster" "$data/"
 mkdir "$data/libs.aarch64"
 cp "$shim" "$data/libs.aarch64/"
 git -C "$root" describe --always --dirty > "$data/VERSION"

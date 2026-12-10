@@ -22,21 +22,13 @@ cd "$GAMEDIR"
 # Testers send log.txt; this names the package and device even when the game never starts.
 echo "Package $(cat VERSION), $DEVICE_NAME ($DEVICE_CPU, ${DEVICE_RAM} GB), $CFW_NAME $CFW_VERSION, kernel $(uname -r)"
 
-runtime="renpy_8.1.3"
-if [ ! -f "$controlfolder/libs/${runtime}.squashfs" ]; then
-  if [ ! -f "$controlfolder/harbourmaster" ]; then
-    pm_message "This port requires the latest PortMaster to run, please go to https://portmaster.games/ for more info."
-    sleep 5
-    exit 1
-  fi
-  $ESUDO $controlfolder/harbourmaster --quiet --no-check runtime_check "${runtime}.squashfs"
-fi
+source "$GAMEDIR/portmaster/renpy-functions"
 
 # The first launch converts gamefiles/ into game/.
 if [ ! -f "$GAMEDIR/game/.converted" ]; then
-  export PATCHER_FILE="$GAMEDIR/slay-prepare"
+  export PATCHER_FILE="$GAMEDIR/portmaster/setup"
   export PATCHER_GAME="Slay the Princess"
-  export PATCHER_TIME="about an hour"
+  export PATCHER_TIME="one to two hours"
   $ESUDO chmod +x "$PATCHER_FILE" "$GAMEDIR/converter/rastc-encode" "$GAMEDIR/converter/ffmpeg"
   source "$controlfolder/utils/patcher.txt"
   if [ ! -f "$GAMEDIR/game/.converted" ]; then
@@ -50,21 +42,14 @@ fi
 mkdir -p "$GAMEDIR/conf"
 bind_directories ~/.renpy/ "$GAMEDIR/conf/"
 
-renpydir="$GAMEDIR/renpy"
-$ESUDO mkdir -p "$renpydir"
-$ESUDO umount "$renpydir/game" 2>/dev/null || true
-$ESUDO umount "$renpydir" 2>/dev/null || true
-$ESUDO mount "$controlfolder/libs/${runtime}.squashfs" "$renpydir"
-$ESUDO mount --bind "$GAMEDIR/game" "$renpydir/game"
+renpy_mount renpy_8.1.3
 
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
-export PYTHONHOME="$renpydir/"
-export PYTHONPATH="$renpydir/lib/python3.9"
 export RENPY_RENDERER=gles2
 # The game's own controller layout and menus.
 export RENPY_VARIANT=console
 export RENPY_LOG_TO_STDOUT=1
-export STP_LANGUAGE_FILE="$GAMEDIR/conf/language"
+export RENPY_HANDHELD_LANGUAGE="$GAMEDIR/conf/language"
 export SPO_CONFIG="$GAMEDIR/conf/overlay.ini"
 export SPO_PORT_NAME="Slay the Princess"
 export SPO_PORT_VERSION="$(cat VERSION)"
@@ -80,16 +65,10 @@ pm_platform_helper "$renpydir/startRENPY"
 # Ren'Py reads the controller itself; this only provides the exit hotkey.
 $GPTOKEYB "startRENPY" &
 
-# Status 85 asks for a restart: the game changed to a language that was not loaded.
-status=85
-while [ "$status" -eq 85 ]; do
-  LD_PRELOAD="$GAMEDIR/libs.aarch64/libspo_preload.so${LD_PRELOAD:+:$LD_PRELOAD}" "$renpydir/startRENPY"
-  status=$?
-done
-echo "Exit status $status"
+LD_PRELOAD="$GAMEDIR/libs.aarch64/libspo_preload.so${LD_PRELOAD:+:$LD_PRELOAD}" renpy_run
+echo "Exit status $?"
 
 if [[ "$PM_CAN_MOUNT" != "N" ]]; then
-  $ESUDO umount "$renpydir/game"
-  $ESUDO umount "$renpydir"
+  renpy_unmount
 fi
 pm_finish

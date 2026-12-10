@@ -16,7 +16,7 @@ from Steam (Windows or Linux).
    muOS that is `ports/slaytheprincess` at the top of the card.
 2. Keep at least 1.8 GB free.
 3. Launch the game. The first launch converts the images and videos on the device, which takes
-   about an hour. Keep the device charged. If you stop it, the next launch continues.
+   one to two hours. Keep the device charged. If you stop it, the next launch continues.
 4. When the setup is done you can delete the files in `gamefiles`.
 
 ### FAT32 cards
@@ -36,13 +36,13 @@ the rest of the `game` folder.
 | Button | Action |
 |--|--|
 | A | Advance, select |
-| B | Back |
+| B | Close the help, language and gallery screens |
 | X | Auto-advance |
 | Y | Hide the interface |
 | L1 | Quick save |
 | R1 | Skip |
 | Select | Quick load |
-| Start | Menu |
+| Start | Open or close the menu |
 | D-pad, left stick | Choose |
 | Menu | Settings and performance overlay |
 | Select + Start | Quit |

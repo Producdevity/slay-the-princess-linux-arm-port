@@ -20,15 +20,10 @@ the device:
 - Videos are re-encoded at half size, because small processors cannot decode them in time.
 
 Both come from [renpy-handheld](https://github.com/Producdevity/renpy-handheld), which works with
-any Ren'Py game. The scripts in `slaytheprincess/game` adapt this game:
+any Ren'Py game. It also loads only the selected language and shortens startup and autosaves.
 
-| Script | Purpose |
-| --- | --- |
-| `00port_controls.rpy` | Lets the game's console mode run on the desktop engine |
-| `00port_language.rpy` | Loads only the selected language; changing it restarts the game |
-| `00port_saves.rpy` | Shortens the pause at each autosave |
-| `00port_shader.rpy` | Replaces the shader behind the hand-drawn wobble with a cheaper one |
-| `00port_startup.rpy` | Shortens startup and file access pauses |
+One change is for this game only: `slaytheprincess/game/00port_shader.rpy` replaces the shader
+behind the hand-drawn wobble with a cheaper one.
 
 [sbc-port-overlay](https://github.com/Producdevity/sbc-port-overlay) adds the settings menu and
 performance overlay. The launcher preloads it, because the port does not build the engine.
@@ -37,8 +32,7 @@ performance overlay. The launcher preloads it, because the port does not build t
 
 - `packaging/ports/slaytheprincess`: the PortMaster port folder.
   - `Slay the Princess.sh`: launcher.
-  - `slaytheprincess/slay-prepare`: first-launch conversion, run by PortMaster's patcher.
-  - `slaytheprincess/profile.json`: conversion settings.
+  - `slaytheprincess/profile.json`, `setup.conf`: settings for the first-launch conversion.
 - `third_party/renpy-handheld`: the pinned toolkit.
 - `third_party/sbc-port-overlay`: the pinned overlay.
 - `tools/build-overlay.sh`: builds the overlay for the device.
