@@ -17,7 +17,7 @@ The original needs more memory than a 1 GB handheld has. The first launch conver
 the device:
 
 - Images become ASTC textures at half size, which the GPU reads without unpacking them.
-- Videos are re-encoded at half size, because small processors cannot decode them in time.
+- Videos are re-encoded at a third of their size, because small processors cannot show them in time.
 
 Both come from [renpy-handheld](https://github.com/Producdevity/renpy-handheld), which works with
 any Ren'Py game. It also loads only the selected language and shortens startup and autosaves.
