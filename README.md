@@ -22,8 +22,10 @@ the device:
 Both come from [renpy-handheld](https://github.com/Producdevity/renpy-handheld), which works with
 any Ren'Py game. It also loads only the selected language and shortens startup and autosaves.
 
-One change is for this game only: `slaytheprincess/game/00port_shader.rpy` replaces the shader
-behind the hand-drawn wobble with a cheaper one.
+Two files in `slaytheprincess/game` are for this game only:
+
+- `00port_shader.rpy` replaces the shader behind the hand-drawn wobble with a cheaper one.
+- `00port_text.rpy` enlarges the dialogue, choices and menus on 640x480 screens.
 
 [sbc-port-overlay](https://github.com/Producdevity/sbc-port-overlay) adds the settings menu and
 performance overlay. The launcher loads it with `LD_PRELOAD`, so PortMaster's Ren'Py runtime stays
@@ -36,7 +38,6 @@ unmodified.
   - `slaytheprincess/profile.json`, `setup.conf`: settings for the first-launch conversion.
 - `third_party/renpy-handheld`: the pinned toolkit.
 - `third_party/sbc-port-overlay`: the pinned overlay.
-- `tools/build-overlay.sh`: builds the overlay for the device.
 - `tools/package-portmaster.sh`: checks and builds the zip with PortMaster's release tools.
 - `tools/deploy.sh`: queues the zip on a device.
 
@@ -49,7 +50,7 @@ Docker builds the toolkit and the overlay. `PORTMASTER_NEW` is a checkout of
 git submodule update --init
 (cd third_party/renpy-handheld && \
     tools/build-modules.sh 8.1.3 && tools/build-codec.sh && tools/build-ffmpeg.sh)
-tools/build-overlay.sh
+third_party/sbc-port-overlay/tools/build_preload.sh build-overlay
 PORTMASTER_NEW=/path/to/PortMaster-New tools/package-portmaster.sh out
 ```
 

@@ -2,7 +2,7 @@
 # Builds slaytheprincess.zip with PortMaster's release tools, which also check the port.
 # Usage: PORTMASTER_NEW=DIR tools/package-portmaster.sh OUTPUT_DIR
 # PORTMASTER_NEW is a checkout of PortMaster-New.
-# Run tools/build-overlay.sh first.
+# Run third_party/sbc-port-overlay/tools/build_preload.sh build-overlay first.
 # RENPY_HANDHELD_DIR is a built checkout of renpy-handheld (default: third_party/renpy-handheld).
 set -euo pipefail
 
@@ -17,7 +17,7 @@ out=$(cd "$1" && pwd)
 toolkit=$(cd "${RENPY_HANDHELD_DIR:-$root/third_party/renpy-handheld}" && pwd)
 overlay="$root/third_party/sbc-port-overlay"
 shim="$root/build-overlay/libspo_preload.so"
-[ -f "$shim" ] || { echo "Run tools/build-overlay.sh first" >&2; exit 1; }
+[ -f "$shim" ] || { echo "Run third_party/sbc-port-overlay/tools/build_preload.sh build-overlay first" >&2; exit 1; }
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
