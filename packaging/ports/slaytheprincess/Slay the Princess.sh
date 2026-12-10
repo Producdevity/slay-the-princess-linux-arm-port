@@ -63,7 +63,7 @@ fi
 
 pm_platform_helper "$renpydir/startRENPY"
 # Ren'Py reads the controller itself; this only provides the exit hotkey.
-$GPTOKEYB "startRENPY" &
+$GPTOKEYB2 "startRENPY" &
 
 LD_PRELOAD="$GAMEDIR/libs.aarch64/libspo_preload.so${LD_PRELOAD:+:$LD_PRELOAD}" renpy_run
 echo "Exit status $?"
