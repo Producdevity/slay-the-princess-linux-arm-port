@@ -1,0 +1,3 @@
+[submodule "third_party/renpy-handheld"]
+	path = third_party/renpy-handheld
+	url = https://github.com/Producdevity/renpy-handheld.git

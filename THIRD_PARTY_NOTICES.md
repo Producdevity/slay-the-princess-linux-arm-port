@@ -7,12 +7,12 @@ The port runs the game on the Ren'Py 8.1.3 runtime that PortMaster provides
 components under other free licenses; see <https://www.renpy.org/doc/html/license.html>.
 This repository does not contain Ren'Py.
 
-## renpy-astc
+## renpy-handheld
 
-The package contains [renpy-astc](https://github.com/Producdevity/renpy-astc) (MIT) with its
+The package contains [renpy-handheld](https://github.com/Producdevity/renpy-handheld) (MIT) with its
 converter, which includes astc-encoder (Apache 2.0), stb_image (MIT), libwebp (BSD), and FFmpeg
 (LGPL 2.1 or later) with libvpx (BSD). The licences are in `licenses/`. FFmpeg is a separate
-program, `converter/ffmpeg`, and can be replaced. renpy-astc's `tools/build-ffmpeg.sh` builds it
+program, `converter/ffmpeg`, and can be replaced. renpy-handheld's `tools/build-ffmpeg.sh` builds it
 from the source versions in `versions/ffmpeg.env`.
 
 ## PortMaster

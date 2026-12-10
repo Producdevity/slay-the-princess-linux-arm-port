@@ -19,8 +19,8 @@ the device:
 - Images become ASTC textures at half size, which the GPU reads without unpacking them.
 - Videos are re-encoded at half size, because small processors cannot decode them in time.
 
-Both come from [renpy-astc](https://github.com/Producdevity/renpy-astc), which works with any
-Ren'Py game. The scripts in `slaytheprincess/game` adapt this game:
+Both come from [renpy-handheld](https://github.com/Producdevity/renpy-handheld), which works with
+any Ren'Py game. The scripts in `slaytheprincess/game` adapt this game:
 
 | Script | Purpose |
 | --- | --- |
@@ -36,17 +36,23 @@ Ren'Py game. The scripts in `slaytheprincess/game` adapt this game:
   - `Slay the Princess.sh`: launcher.
   - `slaytheprincess/slay-prepare`: first-launch conversion, run by PortMaster's patcher.
   - `slaytheprincess/profile.json`: conversion settings.
+- `third_party/renpy-handheld`: the pinned toolkit.
 - `tools/package-portmaster.sh`: checks and builds the zip with PortMaster's release tools.
 - `tools/deploy.sh`: queues the zip on a device.
 
 ## Package
 
-Build [renpy-astc](https://github.com/Producdevity/renpy-astc) first, then:
+Docker builds the toolkit. `PORTMASTER_NEW` is a checkout of
+[PortMaster-New](https://github.com/PortsMaster/PortMaster-New).
 
 ```sh
-RENPY_ASTC_DIR=/path/to/renpy-astc PORTMASTER_NEW=/path/to/PortMaster-New \
-    tools/package-portmaster.sh out
+git submodule update --init
+(cd third_party/renpy-handheld && \
+    tools/build-modules.sh 8.1.3 && tools/build-codec.sh && tools/build-ffmpeg.sh)
+PORTMASTER_NEW=/path/to/PortMaster-New tools/package-portmaster.sh out
 ```
+
+Set `RENPY_HANDHELD_DIR` to package with another checkout of the toolkit.
 
 ## Deploy
 
