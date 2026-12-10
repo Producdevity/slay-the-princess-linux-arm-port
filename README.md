@@ -4,6 +4,8 @@ A [PortMaster](https://portmaster.games) port of Slay the Princess - The Pristin
 (Steam app 1989270) for Linux AArch64 handhelds. The game is a Ren'Py 8.0.3 visual novel and
 runs on PortMaster's `renpy_8.1.3` runtime.
 
+<p align="center"><img src="packaging/ports/slaytheprincess/screenshot.jpg" alt="Slay the Princess running on a handheld" width="480"></p>
+
 You need your own copy of the game from Steam. No game data is in this repository. This project
 is not affiliated with Black Tabby Games.
 
@@ -11,17 +13,22 @@ Install steps and controls are in the [package README](packaging/ports/slaythepr
 
 ## How it works
 
-The original needs more memory than a 1 GB handheld has. The first launch converts it once:
+The original needs more memory than a 1 GB handheld has. The first launch converts it once, on
+the device:
 
 - Images become ASTC textures at half size, which the GPU reads without unpacking them.
-  This comes from [renpy-astc](https://github.com/Producdevity/renpy-astc), which works with any
-  Ren'Py game.
 - Videos are re-encoded at half size, because small processors cannot decode them in time.
 
-Two scripts in `game/` adapt the game itself:
+Both come from [renpy-astc](https://github.com/Producdevity/renpy-astc), which works with any
+Ren'Py game. The scripts in `slaytheprincess/game` adapt this game:
 
-- `00port_shader.rpy` replaces the shader behind the hand-drawn wobble with a cheaper one.
-- `00port_language.rpy` loads only the selected language. Changing it restarts the game.
+| Script | Purpose |
+| --- | --- |
+| `00port_controls.rpy` | Lets the game's console mode run on the desktop engine |
+| `00port_language.rpy` | Loads only the selected language; changing it restarts the game |
+| `00port_saves.rpy` | Shortens the pause at each autosave |
+| `00port_shader.rpy` | Replaces the shader behind the hand-drawn wobble with a cheaper one |
+| `00port_startup.rpy` | Shortens startup and file access pauses |
 
 ## Layout
 
@@ -29,33 +36,27 @@ Two scripts in `game/` adapt the game itself:
   - `Slay the Princess.sh`: launcher.
   - `slaytheprincess/slay-prepare`: first-launch conversion, run by PortMaster's patcher.
   - `slaytheprincess/profile.json`: conversion settings.
-  - `slaytheprincess/game`: the scripts above.
-- `tools/package-portmaster.sh`: builds the port folder and zip.
-- `scripts/deploy-muos.sh`: copies the port to a muOS device.
+- `tools/package-portmaster.sh`: checks and builds the zip with PortMaster's release tools.
+- `tools/deploy.sh`: queues the zip on a device.
 
 ## Package
 
 Build [renpy-astc](https://github.com/Producdevity/renpy-astc) first, then:
 
 ```sh
-RENPY_ASTC_DIR=/path/to/renpy-astc tools/package-portmaster.sh out
+RENPY_ASTC_DIR=/path/to/renpy-astc PORTMASTER_NEW=/path/to/PortMaster-New \
+    tools/package-portmaster.sh out
 ```
-
-This writes `out/slaytheprincess/` and `out/slaytheprincess.zip`.
 
 ## Deploy
 
 ```sh
-scripts/deploy-muos.sh [ssh-host]
+PORTMASTER_AUTOINSTALL=/mnt/mmc/MUOS/PortMaster/autoinstall tools/deploy.sh HOST
 ```
 
-The host defaults to `SLAY_DEPLOY_HOST`, then `muos_35-h`. `gamefiles/`, `conf/` and the
-converted game stay on the device.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+The path is the one for muOS; other firmware keeps the folder elsewhere. Open PortMaster on the
+device to install the queued zip. An update keeps the saves and the converted game.
 
 ## License
 
-MIT, see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Not open source, see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

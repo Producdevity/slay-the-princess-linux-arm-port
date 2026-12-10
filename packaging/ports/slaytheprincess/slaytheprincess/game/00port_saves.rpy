@@ -1,25 +1,28 @@
-# The game autosaves at every menu. Ren'Py keeps a second copy of the saves in the game folder, and
-# reads the whole save folder again after each of the nine renames that make room for the new one.
+# The game autosaves at every menu. The engine writes each save to two folders, and reads them
+# again after each of the nine renames that make room for the new one.
 
 init 1998 python hide:
 
-    def use_one_location():
+    import os
+    import renpy.savelocation
+
+    def use_one_folder():
         locations = renpy.loadsave.location.locations
         if locations[0].active:
             del locations[1:]
 
-    config.start_callbacks.append(use_one_location)
-
-    stock_cycle_saves = renpy.loadsave.cycle_saves
+    config.start_callbacks.append(use_one_folder)
 
     def cycle_saves(name, count):
         location = renpy.loadsave.location
-        scan = location.locations[0].scan
-        location.locations[0].scan = lambda: None
-        try:
-            stock_cycle_saves(name, count)
-        finally:
-            location.locations[0].scan = scan
-        location.scan()
+
+        with renpy.savelocation.disk_lock:
+            for folder in location.active_locations():
+                for i in range(count - 1, 0, -1):
+                    old = folder.filename(name + str(i))
+                    if os.path.exists(old):
+                        os.replace(old, folder.filename(name + str(i + 1)))
+
+            location.scan()
 
     renpy.loadsave.cycle_saves = cycle_saves
