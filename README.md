@@ -24,6 +24,7 @@ any Ren'Py game. It also loads only the selected language and shortens startup a
 
 Two files in `slaytheprincess/game` are for this game only:
 
+- `00port_display.rpy` turns off the depth buffers, which the game does not use.
 - `00port_shader.rpy` replaces the shader behind the hand-drawn wobble with a cheaper one.
 - `00port_text.rpy` enlarges the dialogue, choices and menus on 640x480 screens.
 
