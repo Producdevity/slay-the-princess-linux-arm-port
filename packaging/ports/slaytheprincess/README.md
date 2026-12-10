@@ -14,7 +14,7 @@ from Steam (Windows or Linux).
    `slaytheprincess/gamefiles/game/archive.rpa` exists. To find it in Steam, right-click the
    game and choose Manage > Browse local files. `slaytheprincess` is in your ports folder; on
    muOS that is `ports/slaytheprincess` at the top of the card.
-2. Keep at least 1.8 GB free.
+2. Keep at least 2 GB free.
 3. Launch the game. The first launch converts the images and videos on the device, which takes
    one to two hours. Keep the device charged. If you stop it, the next launch continues.
 4. When the setup is done you can delete the files in `gamefiles`.

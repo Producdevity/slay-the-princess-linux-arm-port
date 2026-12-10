@@ -71,11 +71,15 @@ init -4 python hide:
 
             vec4 stp_color = texture2D(tex0, stp_uv + stp_shift * stp_mask, 0.);
 
-            vec2 stp_pixel = stp_center * u_viewport.pq;
-            float stp_static = fract(cos((sin(stp_pixel.x) * stp_pixel.y + v_stp_phase.x * 0.01) * 90.) * 343.);
+            // Grain and vignette leave transparent pixels as they are.
+            if (stp_color.a > 0.) {
+                vec3 stp_hash = fract((stp_center * u_viewport.pq + v_stp_phase.x * vec2(17., 59.)).xyx * 0.1031);
+                stp_hash += dot(stp_hash, stp_hash.yzx + 33.33);
+                float stp_static = fract((stp_hash.x + stp_hash.y) * stp_hash.z);
 
-            stp_color.rgb -= max(stp_color.rgb - stp_static, 0.) * u_static;
-            stp_color.rgb *= 1. - dot(stp_center, stp_center) * u_vignette;
+                stp_color.rgb -= max(stp_color.rgb - stp_static, 0.) * u_static;
+                stp_color.rgb *= 1. - dot(stp_center, stp_center) * u_vignette;
+            }
 
             gl_FragColor = stp_color;
             """)
