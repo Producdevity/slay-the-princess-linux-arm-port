@@ -30,6 +30,9 @@ any Ren'Py game. The scripts in `slaytheprincess/game` adapt this game:
 | `00port_shader.rpy` | Replaces the shader behind the hand-drawn wobble with a cheaper one |
 | `00port_startup.rpy` | Shortens startup and file access pauses |
 
+[sbc-port-overlay](https://github.com/Producdevity/sbc-port-overlay) adds the settings menu and
+performance overlay. The launcher preloads it, because the port does not build the engine.
+
 ## Layout
 
 - `packaging/ports/slaytheprincess`: the PortMaster port folder.
@@ -37,18 +40,21 @@ any Ren'Py game. The scripts in `slaytheprincess/game` adapt this game:
   - `slaytheprincess/slay-prepare`: first-launch conversion, run by PortMaster's patcher.
   - `slaytheprincess/profile.json`: conversion settings.
 - `third_party/renpy-handheld`: the pinned toolkit.
+- `third_party/sbc-port-overlay`: the pinned overlay.
+- `tools/build-overlay.sh`: builds the overlay for the device.
 - `tools/package-portmaster.sh`: checks and builds the zip with PortMaster's release tools.
 - `tools/deploy.sh`: queues the zip on a device.
 
 ## Package
 
-Docker builds the toolkit. `PORTMASTER_NEW` is a checkout of
+Docker builds the toolkit and the overlay. `PORTMASTER_NEW` is a checkout of
 [PortMaster-New](https://github.com/PortsMaster/PortMaster-New).
 
 ```sh
 git submodule update --init
 (cd third_party/renpy-handheld && \
     tools/build-modules.sh 8.1.3 && tools/build-codec.sh && tools/build-ffmpeg.sh)
+tools/build-overlay.sh
 PORTMASTER_NEW=/path/to/PortMaster-New tools/package-portmaster.sh out
 ```
 

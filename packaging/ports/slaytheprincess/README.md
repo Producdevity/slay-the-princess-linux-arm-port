@@ -44,6 +44,7 @@ the rest of the `game` folder.
 | Select | Quick load |
 | Start | Menu |
 | D-pad, left stick | Choose |
+| Menu | Settings and performance overlay |
 | Select + Start | Quit |
 
 A is the south button, whatever its label says. The game has no rollback.

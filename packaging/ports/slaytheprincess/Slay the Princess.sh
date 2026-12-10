@@ -65,6 +65,10 @@ export RENPY_RENDERER=gles2
 export RENPY_VARIANT=console
 export RENPY_LOG_TO_STDOUT=1
 export STP_LANGUAGE_FILE="$GAMEDIR/conf/language"
+export SPO_CONFIG="$GAMEDIR/conf/overlay.ini"
+export SPO_PORT_NAME="Slay the Princess"
+export SPO_PORT_VERSION="$(cat VERSION)"
+export SPO_PORT_AUTHOR="Producdevity"
 
 if [ -f "${controlfolder}/libgl_${CFW_NAME}.txt" ]; then
   source "${controlfolder}/libgl_${CFW_NAME}.txt"
@@ -79,7 +83,7 @@ $GPTOKEYB "startRENPY" &
 # Status 85 asks for a restart: the game changed to a language that was not loaded.
 status=85
 while [ "$status" -eq 85 ]; do
-  "$renpydir/startRENPY"
+  LD_PRELOAD="$GAMEDIR/libs.aarch64/libspo_preload.so${LD_PRELOAD:+:$LD_PRELOAD}" "$renpydir/startRENPY"
   status=$?
 done
 echo "Exit status $status"

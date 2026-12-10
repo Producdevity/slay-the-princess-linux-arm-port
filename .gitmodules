@@ -1,3 +1,6 @@
 [submodule "third_party/renpy-handheld"]
 	path = third_party/renpy-handheld
 	url = https://github.com/Producdevity/renpy-handheld.git
+[submodule "third_party/sbc-port-overlay"]
+	path = third_party/sbc-port-overlay
+	url = https://github.com/Producdevity/sbc-port-overlay.git

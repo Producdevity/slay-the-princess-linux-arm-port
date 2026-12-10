@@ -15,6 +15,11 @@ converter, which includes astc-encoder (Apache 2.0), stb_image (MIT), libwebp (B
 program, `converter/ffmpeg`, and can be replaced. renpy-handheld's `tools/build-ffmpeg.sh` builds it
 from the source versions in `versions/ffmpeg.env`.
 
+## sbc-port-overlay
+
+The package contains [sbc-port-overlay](https://github.com/Producdevity/sbc-port-overlay) (MIT) as
+`libs.aarch64/libspo_preload.so`. Its Spleen font is BSD-2-Clause.
+
 ## PortMaster
 
 The launcher uses PortMaster's `control.txt`, `harbourmaster`, `utils/patcher.txt`
