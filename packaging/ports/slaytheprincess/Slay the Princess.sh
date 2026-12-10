@@ -28,7 +28,7 @@ source "$GAMEDIR/portmaster/renpy-functions"
 if [ ! -f "$GAMEDIR/game/.converted" ]; then
   export PATCHER_FILE="$GAMEDIR/portmaster/setup"
   export PATCHER_GAME="Slay the Princess"
-  export PATCHER_TIME="one to two hours"
+  export PATCHER_TIME="about 40 minutes"
   $ESUDO chmod +x "$PATCHER_FILE" "$GAMEDIR/converter/rastc-encode" "$GAMEDIR/converter/ffmpeg"
   source "$controlfolder/utils/patcher.txt"
   if [ ! -f "$GAMEDIR/game/.converted" ]; then
