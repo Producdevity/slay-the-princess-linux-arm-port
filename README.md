@@ -22,7 +22,7 @@ the device:
 Both come from [renpy-handheld](https://github.com/Producdevity/renpy-handheld), which works with
 any Ren'Py game. It also loads only the selected language and shortens startup and autosaves.
 
-Two files in `slaytheprincess/game` are for this game only:
+Three files in `slaytheprincess/game` are for this game only:
 
 - `00port_display.rpy` turns off the depth buffers, which the game does not use.
 - `00port_shader.rpy` replaces the shader behind the hand-drawn wobble with a cheaper one.

@@ -29,6 +29,7 @@ and GPTK helpers at run time. PortMaster is not included; see
 ## Game data
 
 Slay the Princess - The Pristine Cut is the work of Black Tabby Games. No game
-data, scripts, art, audio or archives are distributed by this project. Players
+files are distributed by this project. The choice screen in `00port_text.rpy` is
+adapted from the game's own, and the cover and screenshot show the game. Players
 supply the files from their own copy of the game. This project is not affiliated
 with Black Tabby Games or Valve.
