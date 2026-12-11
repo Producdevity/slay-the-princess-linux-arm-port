@@ -68,4 +68,5 @@ device to install the queued zip. An update keeps the saves and the converted ga
 
 ## License
 
-Not open source, see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). It does not cover the game or the bundled components, see the
+[third-party notices](THIRD_PARTY_NOTICES.md).
