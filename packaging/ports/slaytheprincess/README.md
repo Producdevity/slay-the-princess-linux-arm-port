@@ -14,7 +14,7 @@ from Steam (Windows or Linux).
    `slaytheprincess/gamefiles/game/archive.rpa` exists. To find it in Steam, right-click the
    game and choose Manage > Browse local files. `slaytheprincess` is in your ports folder; on
    muOS that is `ports/slaytheprincess` at the top of the card.
-2. Keep at least 2 GB free.
+2. The `game` folder takes 12.3 GB. Keep another 2 GB free for the setup.
 3. Launch the game. The first launch converts the images and videos on the device, which takes
    about 25 minutes on an H700 device. Keep the device charged. If you stop it, the next launch continues.
 4. When the setup is done you can delete the files in `gamefiles`.
@@ -59,3 +59,16 @@ Saves and settings are in `slaytheprincess/conf`.
 
 Include `slaytheprincess/setup.log` if the setup fails, and `slaytheprincess/log.txt` if the
 game does. Launching again overwrites them.
+
+## Compile
+
+Needs Docker and a checkout of [PortMaster-New](https://github.com/PortsMaster/PortMaster-New).
+
+```shell
+git clone --recursive https://github.com/Producdevity/slay-the-princess-linux-arm-port.git
+cd slay-the-princess-linux-arm-port
+(cd third_party/renpy-handheld && \
+    tools/build-modules.sh 8.1.3 && tools/build-codec.sh && tools/build-ffmpeg.sh)
+third_party/sbc-port-overlay/tools/build_preload.sh build-overlay
+PORTMASTER_NEW=/path/to/PortMaster-New tools/package-portmaster.sh out
+```
