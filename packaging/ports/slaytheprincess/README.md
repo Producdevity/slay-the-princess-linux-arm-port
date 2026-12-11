@@ -16,7 +16,8 @@ from Steam (Windows or Linux).
    muOS that is `ports/slaytheprincess` at the top of the card.
 2. The `game` folder takes 13 to 14 GB on the card. Keep another 2 GB free for the setup.
 3. Launch the game. The first launch converts the images and videos on the device, which takes
-   about 25 minutes on an H700 device. Keep the device charged. If you stop it, the next launch continues.
+   about 25 minutes on an H700 device and about 50 on an R36S. Keep the device charged. If you
+   stop it, the next launch continues.
 4. When the setup is done you can delete the files in `gamefiles`. The port then takes about 8 GB.
 
 ### FAT32 cards
