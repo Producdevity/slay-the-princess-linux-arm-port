@@ -1,72 +1,50 @@
-# Slay the Princess Linux ARM
+# Slay the Princess for Linux ARM handhelds
 
 A [PortMaster](https://portmaster.games) port of Slay the Princess - The Pristine Cut
-(Steam app 1989270) for Linux AArch64 handhelds. The game is a Ren'Py 8.0.3 visual novel and
-runs on PortMaster's `renpy_8.1.3` runtime.
+([Steam](https://store.steampowered.com/app/1989270)) for AArch64 handhelds, including devices with 1 GB of RAM.
 
 <p align="center"><img src="packaging/ports/slaytheprincess/screenshot.jpg" alt="Slay the Princess running on a handheld" width="480"></p>
 
-You need your own copy of the game from Steam. No game data is in this repository. This project
-is not affiliated with Black Tabby Games.
+You need your own copy of the game. The port contains no game files.
 
-Install steps and controls are in the [package README](packaging/ports/slaytheprincess/README.md).
+See the [package README](packaging/ports/slaytheprincess/README.md) for installation, controls and build
+steps.
 
 ## How it works
 
-The original needs more memory than a 1 GB handheld has. The first launch converts it once, on
-the device:
+The original game runs out of memory on a handheld with 1 GB of RAM. On first launch, the port converts
+the images and videos of the game to smaller versions. This happens once, on the device.
 
-- Images become ASTC textures at half size, which the GPU reads without unpacking them.
-- Videos are re-encoded at a third of their size, because small processors cannot show them in time.
-
-Both come from [renpy-handheld](https://github.com/Producdevity/renpy-handheld), which works with
-any Ren'Py game. It also loads only the selected language and shortens startup and autosaves.
-
-Three files in `slaytheprincess/game` are for this game only:
-
-- `00port_display.rpy` turns off the depth buffers, which the game does not use.
-- `00port_shader.rpy` replaces the shader behind the hand-drawn wobble with a cheaper one.
-- `00port_text.rpy` enlarges the dialogue, choices and menus on 640x480 screens.
-
-[sbc-port-overlay](https://github.com/Producdevity/sbc-port-overlay) adds the settings menu and
-performance overlay. The launcher loads it with `LD_PRELOAD`, so PortMaster's Ren'Py runtime stays
-unmodified.
+| Component | Purpose |
+|--|--|
+| PortMaster's `renpy_8.1.3` runtime | Runs the game, which was made with Ren'Py 8.0.3 |
+| [renpy-handheld](https://github.com/Producdevity/renpy-handheld) | Converts the images and videos, loads only the selected language, shortens loading and autosaves |
+| [sbc-port-overlay](https://github.com/Producdevity/sbc-port-overlay) | Settings menu and performance overlay |
+| `00port_display.rpy` | Turns off the depth buffers, which the game does not use |
+| `00port_shader.rpy` | Replaces the shader of the hand-drawn wobble effect with a faster one |
+| `00port_text.rpy` | Enlarges the text on 640x480 screens |
 
 ## Layout
 
-- `packaging/ports/slaytheprincess`: the PortMaster port folder.
-  - `Slay the Princess.sh`: launcher.
-  - `slaytheprincess/profile.json`, `setup.conf`: settings for the first-launch conversion.
-- `third_party/renpy-handheld`: the pinned toolkit.
-- `third_party/sbc-port-overlay`: the pinned overlay.
-- `tools/package-portmaster.sh`: checks and builds the zip with PortMaster's release tools.
-- `tools/deploy.sh`: queues the zip on a device.
+| Path | Contents |
+|--|--|
+| `packaging/ports/slaytheprincess/` | The PortMaster port: launcher, scripts and conversion settings |
+| `third_party/` | renpy-handheld and sbc-port-overlay |
+| `tools/package-portmaster.sh` | Builds and checks the zip |
+| `tools/deploy.sh` | Copies the zip to a device over SSH |
 
-## Package
-
-Docker builds the toolkit and the overlay. `PORTMASTER_NEW` is a checkout of
-[PortMaster-New](https://github.com/PortsMaster/PortMaster-New).
-
-```sh
-git submodule update --init
-(cd third_party/renpy-handheld && \
-    tools/build-modules.sh 8.1.3 && tools/build-codec.sh && tools/build-ffmpeg.sh)
-third_party/sbc-port-overlay/tools/build_preload.sh build-overlay
-PORTMASTER_NEW=/path/to/PortMaster-New tools/package-portmaster.sh out
-```
-
-Set `RENPY_HANDHELD_DIR` to package with another checkout of the toolkit.
-
-## Deploy
+## Deploying to a device
 
 ```sh
 PORTMASTER_AUTOINSTALL=/mnt/mmc/MUOS/PortMaster/autoinstall tools/deploy.sh HOST
 ```
 
-The path is the one for muOS; other firmware keeps the folder elsewhere. Open PortMaster on the
-device to install the queued zip. An update keeps the saves and the converted game.
+This path is for muOS. Open PortMaster on the device to install the zip. Updates keep the saves and the
+converted game.
 
 ## License
 
-[MIT](LICENSE). It does not cover the game or the bundled components, see the
-[third-party notices](THIRD_PARTY_NOTICES.md).
+The port is licensed under the [MIT License](LICENSE). The game and the bundled components have their own
+licenses, see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+This project is not affiliated with Black Tabby Games.

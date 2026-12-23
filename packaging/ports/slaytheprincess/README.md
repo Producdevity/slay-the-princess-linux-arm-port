@@ -1,36 +1,36 @@
 ## Notes
 
-The game runs on the Ren'Py 8.1.3 runtime that PortMaster provides, with its own controller
-layout and menus.
-
 Thanks to Black Tabby Games for the game, and to the Ren'Py and astcenc developers.
 
 ## Installation
 
-Game files are not included. You need your own copy of Slay the Princess - The Pristine Cut
-from Steam (Windows or Linux).
+You need your own copy of Slay the Princess - The Pristine Cut from Steam (Windows or Linux).
 
-1. Copy the `game` folder of your Steam install into `slaytheprincess/gamefiles`, so that
-   `slaytheprincess/gamefiles/game/archive.rpa` exists. To find it in Steam, right-click the
-   game and choose Manage > Browse local files. `slaytheprincess` is in your ports folder; on
-   muOS that is `ports/slaytheprincess` at the top of the card.
-2. The `game` folder takes 13 to 14 GB on the card. Keep another 2 GB free for the setup.
-3. Launch the game. The first launch converts the images and videos on the device, which takes
-   about 25 minutes on an H700 device and about 50 on an R36S. Keep the device charged. If you
-   stop it, the next launch continues.
-4. When the setup is done you can delete the files in `gamefiles`. The port then takes about 8 GB.
+1. In Steam, right-click the game and choose Manage > Browse local files.
+2. Copy the `game` folder into `slaytheprincess/gamefiles` in your ports folder. The file
+   `slaytheprincess/gamefiles/game/archive.rpa` must exist. On muOS, the ports folder is `ports` at the
+   top of the card.
+3. Launch the game. The first launch converts the images and videos. This takes about 25 minutes on H700
+   devices and about 50 minutes on the R36S. Keep the device charged. To continue an interrupted
+   conversion, launch the game again.
+4. After the conversion, you can delete the files in `gamefiles`.
+
+| Card space for | Size |
+|--|--|
+| Game files | 13 to 14 GB |
+| Conversion, in addition to the game files | 2 GB |
+| Finished port, after deleting `gamefiles` | about 8 GB |
 
 ### FAT32 cards
 
-FAT32 cannot hold `archive.rpa` (7.5 GB). Split it on a computer with Python 3, using the
-converter in the port folder:
+`archive.rpa` (7.5 GB) is too large for FAT32. Split it on a computer with Python 3:
 
 ```
 python3 slaytheprincess/converter/rastc-convert.py --repack --output split path/to/game/archive.rpa
 ```
 
-Copy the `.rpa` files from `split` to `gamefiles/game` instead of `archive.rpa`, together with
-the rest of the `game` folder.
+Copy the `.rpa` files from `split` to `gamefiles/game`, then copy the rest of the `game` folder without
+`archive.rpa`.
 
 ## Controls
 
@@ -48,22 +48,24 @@ the rest of the `game` folder.
 | Menu | Settings and performance overlay |
 | Select + Start | Quit |
 
-A is the south button, whatever its label says. The game has no rollback.
+A is the bottom face button on every device. Rollback is not available.
 
-Changing the subtitle language restarts the game, which takes about half a minute.
+A change of the subtitle language restarts the game, which takes about 30 seconds.
 
 ## Saves
 
 Saves and settings are in `slaytheprincess/conf`.
 
-## Problems
+## Reporting a problem
 
-Include `slaytheprincess/setup.log` if the setup fails, and `slaytheprincess/log.txt` if the
-game does. Launching again overwrites them.
+Copy the log before you launch the game again, because each launch overwrites it.
+
+- Conversion failed: `slaytheprincess/setup.log`
+- Game crashed: `slaytheprincess/log.txt`
 
 ## Compile
 
-Needs Docker and a checkout of [PortMaster-New](https://github.com/PortsMaster/PortMaster-New).
+You need Docker and a checkout of [PortMaster-New](https://github.com/PortsMaster/PortMaster-New).
 
 ```shell
 git clone --recursive https://github.com/Producdevity/slay-the-princess-linux-arm-port.git
