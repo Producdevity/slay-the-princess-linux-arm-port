@@ -24,7 +24,6 @@ echo "Package $(cat VERSION), $DEVICE_NAME ($DEVICE_CPU, ${DEVICE_RAM} GB), $CFW
 
 source "$GAMEDIR/portmaster/renpy-functions"
 
-# The first launch converts gamefiles/ into game/.
 if [ ! -f "$GAMEDIR/game/.converted" ]; then
   export PATCHER_FILE="$GAMEDIR/portmaster/setup"
   export PATCHER_GAME="Slay the Princess"
