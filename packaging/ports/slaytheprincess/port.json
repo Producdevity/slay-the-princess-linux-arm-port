@@ -11,7 +11,7 @@
     "porter": [
       "Producdevity"
     ],
-    "desc": "A horror visual novel about a hero sent to slay a princess, and everything that can go wrong.",
+    "desc": "A horror visual novel. You are sent to slay a princess in the basement of a cabin, before she ends the world.",
     "desc_md": null,
     "inst": "Copy the game folder of your own Steam install into slaytheprincess/gamefiles, so that slaytheprincess/gamefiles/game/archive.rpa exists. The first launch converts the images and videos, which takes 25 to 50 minutes. Keep 2 GB free. For FAT32 cards, see the README.",
     "inst_md": null,
