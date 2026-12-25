@@ -1,2 +1,2 @@
-# The game draws nothing with a depth test, so the depth buffers would only take memory.
+# The game never uses a depth test.
 define config.depth_size = 0

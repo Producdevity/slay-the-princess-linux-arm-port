@@ -19,7 +19,6 @@ get_controls
 export GAMEDIR="/$directory/ports/slaytheprincess"
 cd "$GAMEDIR"
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
-# Testers send log.txt; this names the package and device even when the game never starts.
 echo "Package $(cat VERSION), $DEVICE_NAME ($DEVICE_CPU, ${DEVICE_RAM} GB), $CFW_NAME $CFW_VERSION, kernel $(uname -r)"
 
 source "$GAMEDIR/portmaster/renpy-functions"

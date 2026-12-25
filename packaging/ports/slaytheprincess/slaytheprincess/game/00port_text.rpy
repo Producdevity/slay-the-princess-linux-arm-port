@@ -28,7 +28,6 @@ init -1 python hide:
         gui.choice_button_width = 520
         gui.choice_spacing = 16
 
-        # Entries as high as their text.
         gui.history_height = None
         gui.history_name_width = 290
         gui.history_name_xpos = 290
@@ -38,8 +37,6 @@ init -1 python hide:
         gui.pref_spacing = 12
         gui.radio_button_borders = Borders(27, 0, 6, 0)
         gui.check_button_borders = Borders(27, 0, 6, 0)
-
-# After screens.rpy.
 
 # The game lowers the interface size for Polish and Korean.
 style gui_text:
