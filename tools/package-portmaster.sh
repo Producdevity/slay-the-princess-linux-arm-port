@@ -17,7 +17,10 @@ out=$(cd "$1" && pwd)
 toolkit=$(cd "${RENPY_HANDHELD_DIR:-$root/third_party/renpy-handheld}" && pwd)
 overlay="$root/third_party/sbc-port-overlay"
 shim="$root/build-overlay/libspo_preload.so"
-[ -f "$shim" ] || { echo "Run third_party/sbc-port-overlay/tools/build_preload.sh build-overlay first" >&2; exit 1; }
+[ -f "$shim" ] || {
+  echo "Run third_party/sbc-port-overlay/tools/build_preload.sh build-overlay first" >&2
+  exit 1
+}
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
