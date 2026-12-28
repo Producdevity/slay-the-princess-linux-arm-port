@@ -42,6 +42,11 @@ PORTMASTER_AUTOINSTALL=/mnt/mmc/MUOS/PortMaster/autoinstall tools/deploy.sh HOST
 This path is for muOS. Open PortMaster on the device to install the zip. Updates keep the saves and the
 converted game.
 
+## Contributing
+
+Install [pre-commit](https://pre-commit.com) and run `pre-commit install` once. It formats and lints each commit;
+`pre-commit run --all-files` checks the whole repository.
+
 ## License
 
 The port is licensed under the [MIT License](LICENSE). The game and the bundled components have their own
