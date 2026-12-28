@@ -33,5 +33,6 @@ esac
 }
 
 scp -q -- "$archive" "$host:$queue/.slaytheprincess.zip.part"
+# shellcheck disable=SC2029 # $queue is a local variable.
 ssh "$host" "chmod 644 '$queue/.slaytheprincess.zip.part' && mv -f '$queue/.slaytheprincess.zip.part' '$queue/slaytheprincess.zip'"
 echo "Queued $host:$queue/slaytheprincess.zip. Open PortMaster on the device to install it."
